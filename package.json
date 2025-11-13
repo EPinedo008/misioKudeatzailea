@@ -1,0 +1,23 @@
+{
+  "name": "misiokudeatzailea-1",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EPinedo008/misioKudeatzailea.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/EPinedo008/misioKudeatzailea/issues"
+  },
+  "homepage": "https://github.com/EPinedo008/misioKudeatzailea#readme",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

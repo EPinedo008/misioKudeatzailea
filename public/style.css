@@ -1,0 +1,129 @@
+/* === style.css: versión clara estilo RPG === */
+
+/* Fondo general con imagen RPG */
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background-image: url('https://images.unsplash.com/photo-1526404801896-8b63b76c88c7?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #3b2a14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding: 30px;
+}
+
+/* Capa semitransparente para que el texto sea legible */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 245, 225, 0.8);
+  z-index: -1;
+}
+
+/* Título principal */
+h1 {
+  color: #5e3d16;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* Formulario centrado tipo tarjeta */
+form#formularioa {
+  background: rgba(255, 250, 240, 0.9);
+  border: 2px solid #c2a26d;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  padding: 25px 30px;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Etiquetas y entradas */
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #3b2a14;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #c2a26d;
+  border-radius: 8px;
+  background-color: #fffdf7;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+/* Botones RPG */
+input[type="submit"] {
+  background: linear-gradient(to bottom, #e7d2a5, #d6b56a);
+  border: 1px solid #a7884a;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 8px 6px 0 0;
+  font-weight: bold;
+  color: #3b2a14;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+input[type="submit"]:hover {
+  background: linear-gradient(to bottom, #f6e3b4, #dabb6a);
+  transform: translateY(-1px);
+}
+
+input[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+/* Sección de misiones guardadas */
+h2 {
+  margin-top: 25px;
+  font-size: 1.3rem;
+  color: #5e3d16;
+  border-top: 2px solid #c2a26d;
+  padding-top: 10px;
+}
+
+#misioakLista {
+  background: #fffdf8;
+  border: 1px solid #d6b56a;
+  border-radius: 10px;
+  margin-top: 10px;
+  padding: 10px;
+  max-height: 250px;
+  overflow-y: auto;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Cada misión */
+#misioakLista > div {
+  background: #fffaf0;
+  border: 1px solid #e0c890;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  padding: 8px;
+  white-space: pre-line;
+  font-size: 0.95rem;
+}
+
+/* Responsive para móviles */
+@media (max-width: 600px) {
+  form#formularioa {
+    padding: 20px;
+  }
+  input[type="submit"] {
+    width: 100%;
+    margin: 6px 0;
+  }
+}

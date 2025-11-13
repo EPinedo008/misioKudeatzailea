@@ -15,7 +15,7 @@ function gertaerak(){
             ezabatuDenak();
         } else if (botoia === "Igo Zerbitzarira") {
             igoZerbitzarira();
-        } else if (botoia === "Jaitsi Zerbitzaritik") {
+        } else if (botoia === "Zerbitzaritik Jaitsi") {
            jaitsiZerbitzaritik();
         }
     })
@@ -33,15 +33,22 @@ function gehituMisioa(){
         alert("Ez dituzu eremu guztiak bete");
         return false;
     }
+    
 
+    
     let misioBerri={
         izena: izenaf,
         zailtasuna:zailtasunaf,
         saria:sariaf,
         pertsonaKop:pertsonaKopf
     }
-    gordeMisioak(misioBerri);
-    
+    let existitzen=gordeMisioak(misioBerri);
+    if (existitzen) {
+        alert("Misio hori jadanik existitzen da");
+        return false;
+    }
+    erakutsiMisioak()
+    document.getElementById("formularioa").reset();
 }
 function ezabatuDenak(){
     localStorage.removeItem("misioak")
@@ -51,7 +58,7 @@ function ezabatuDenak(){
 
 function erakutsiMisioak(){
     let i=1;
-
+    misioLista.innerHTML=""
     gehitutakoMisioakLista.forEach(function(misio){
         const misioDiv = document.createElement("div");
         misioDiv.style.marginBottom = "10px"; 
@@ -65,29 +72,52 @@ function erakutsiMisioak(){
     })
 }
 
-function igoZerbitzarira(){
+async function igoZerbitzarira(){
+    alert('Misioak zerbitzarira igotzen ari dira. Misioa errepikatuak ez dira gordeko bi aldiz')
+    let zerbitzarikoak= await fetch('http://localhost:14000/misioak').then(r=>r.json()).catch(()=>{alert('Errorea zerbitzaritik irakurtzean')});
+
+    let igotzekoMisioak= zerbitzarikoak.filter(jokoa=>{
+        if(gordeMisioakLista.findIndex(misioLocal=>misioLocal.izena===jokoa.izena)===-1){
+            return jokoa;
+        };
+    })
+    if (igotzekoMisioak.length === 0) {
+            alert("Ez dago misio berririk igotzeko; denak zerbitzaritan daude jada.");
+            return;
+        }
     fetch('http://localhost:14000/misioak',{method:'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(gehitutakoMisioakLista)}).then(
-        alert("Dena ondo joan da")
+    body: JSON.stringify(igotzekoMisioak)}).then(
+        alert('Misioak ondo igota zerbitzarira')
     ).catch(()=>{alert('Errorea misioak igotzean')})
 
 }
 function  jaitsiZerbitzaritik(){
+    alert('Misioak zerbitzaritik jaisteko prozesua hasi da.')
     fetch('http://localhost:14000/misioak').then(r=>r.json()).then(emaitza=>{
         emaitza.forEach(elementu=>{
             gordeMisioak(elementu);
         })
+        alert('Misioak ondo jaitsi dira zerbitzaritik')
+        erakutsiMisioak()
     }).catch(()=>{alert('Errorea zerbitzaritik irakurtzean')});
+    
 }
 
-
-
-
 function gordeMisioak(misioBerri){
+    
+    let existitzen = gehitutakoMisioakLista.reduce((acc, misioa) => {
+        if (misioa.izena.toLowerCase() === misioBerri.izena.toLowerCase()) {
+            return acc + 1;
+        }
+        return acc;
+    }, 0);
+    if (existitzen>0) {
+        return true;
+    }
     gehitutakoMisioakLista.push(misioBerri)
     localStorage.setItem("misioak", JSON.stringify(gehitutakoMisioakLista))
-    erakutsiMisioak()
+    return false;
 }
 
 
