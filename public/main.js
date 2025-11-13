@@ -7,15 +7,16 @@ function gertaerak(){
     erakutsiMisioak();
     const form= document.getElementById("formularioa")
     form.addEventListener("submit", function (event){
+        event.preventDefault();
         const botoia = event.submitter.value
         if (botoia === "Gehitu Misioa") {
             gehituMisioa();
         } else if (botoia === "Ezabatu Dena") {
             ezabatuDenak();
         } else if (botoia === "Igo Zerbitzarira") {
-           // igoZerbitzarira();
+            igoZerbitzarira();
         } else if (botoia === "Jaitsi Zerbitzaritik") {
-           // jaitsiZerbitzaritik();
+           jaitsiZerbitzaritik();
         }
     })
 
@@ -39,9 +40,8 @@ function gehituMisioa(){
         saria:sariaf,
         pertsonaKop:pertsonaKopf
     }
-    gehitutakoMisioakLista.push(misioBerri)
-    localStorage.setItem("misioak", JSON.stringify(gehitutakoMisioakLista))
-    erakutsiMisioak()
+    gordeMisioak(misioBerri);
+    
 }
 function ezabatuDenak(){
     localStorage.removeItem("misioak")
@@ -54,7 +54,7 @@ function erakutsiMisioak(){
 
     gehitutakoMisioakLista.forEach(function(misio){
         const misioDiv = document.createElement("div");
-        misioDiv.style.marginBottom = "10px"; // espacio entre misiones
+        misioDiv.style.marginBottom = "10px"; 
         misioDiv.style.whiteSpace = "pre-line";
         misioDiv.textContent=`${i}-Misio izena:${misio.izena}
          Misio Zailtasuna:${misio.zailtasuna}
@@ -64,3 +64,31 @@ function erakutsiMisioak(){
         misioLista.append(misioDiv)
     })
 }
+
+function igoZerbitzarira(){
+    fetch('http://localhost:14000/misioak',{method:'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(gehitutakoMisioakLista)}).then(
+        alert("Dena ondo joan da")
+    ).catch(()=>{alert('Errorea misioak igotzean')})
+
+}
+function  jaitsiZerbitzaritik(){
+    fetch('http://localhost:14000/misioak').then(r=>r.json()).then(emaitza=>{
+        emaitza.forEach(elementu=>{
+            gordeMisioak(elementu);
+        })
+    }).catch(()=>{alert('Errorea zerbitzaritik irakurtzean')});
+}
+
+
+
+
+function gordeMisioak(misioBerri){
+    gehitutakoMisioakLista.push(misioBerri)
+    localStorage.setItem("misioak", JSON.stringify(gehitutakoMisioakLista))
+    erakutsiMisioak()
+}
+
+
+
