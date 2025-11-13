@@ -74,17 +74,27 @@ function erakutsiMisioak(){
 
 async function igoZerbitzarira(){
     alert('Misioak zerbitzarira igotzen ari dira. Misioa errepikatuak ez dira gordeko bi aldiz')
-    let zerbitzarikoak= await fetch('http://localhost:14000/misioak').then(r=>r.json()).catch(()=>{alert('Errorea zerbitzaritik irakurtzean')});
-
-    let igotzekoMisioak= zerbitzarikoak.filter(jokoa=>{
-        if(gordeMisioakLista.findIndex(misioLocal=>misioLocal.izena===jokoa.izena)===-1){
-            return jokoa;
-        };
-    })
-    if (igotzekoMisioak.length === 0) {
-            alert("Ez dago misio berririk igotzeko; denak zerbitzaritan daude jada.");
-            return;
-        }
+    let zerbitzarikoak=[]
+    await fetch('http://localhost:14000/misioak').then(r=>r.json()).catch(()=>{alert('Errorea zerbitzaritik irakurtzean')}).then(emaitza=>{
+        emaitza.forEach(elementu=>{
+            zerbitzarikoak.push(elementu.izena);
+        }  ) 
+        
+    });
+    let igotzekoMisioak = []
+    gehitutakoMisioakLista.forEach(gordetakoa=>{
+        let dago=false;
+        zerbitzarikoak.forEach(zerbitzariko=>{
+            
+            if (gordetakoa.izena.toLowerCase() === zerbitzariko.toLowerCase()) {
+               dago=true;
+            }
+           
+        })
+        if(!dago) igotzekoMisioak.push(gordetakoa);
+            
+    });
+    
     fetch('http://localhost:14000/misioak',{method:'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify(igotzekoMisioak)}).then(
